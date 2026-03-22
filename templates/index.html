@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-3">Discover Businesses in Your Area</h2>
+
+<form method="GET" class="row g-3 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="query" class="form-control" placeholder="Search business (e.g., restaurant, cafe)" value="{{ request.args.get('query', '') }}">
+    </div>
+    <div class="col-md-5">
+        <input type="text" name="location" class="form-control" placeholder="Location (e.g., Kigali)" value="{{ request.args.get('location', '') }}">
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+{% if message %}
+<div class="alert alert-warning">{{ message }}</div>
+{% endif %}
+
+<div class="row">
+    {% for place in places %}
+    <div class="col-md-4 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ place.name }}</h5>
+                <p class="card-text">{{ place.location.formatted_address }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
